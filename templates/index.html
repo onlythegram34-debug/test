@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Todo App</title>
+    <style>
+        body { font-family: Arial; max-width: 500px; margin: 50px auto; text-align: center; }
+        input, button { padding: 10px; font-size: 16px; }
+        ul { list-style: none; padding: 0; }
+        li { padding: 10px; margin: 5px 0; background: #f0f0f0; display: flex; justify-content: space-between; }
+        a { color: red; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <h1>Todo List</h1>
+    <form method="POST" action="/add">
+        <input type="text" name="task" placeholder="Enter a task..." required>
+        <button type="submit">Add</button>
+    </form>
+    <ul>
+        {% for todo in todos %}
+        <li>
+            {{ todo.task }}
+            <a href="/complete/{{ todo.id }}">✓ Complete</a>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
